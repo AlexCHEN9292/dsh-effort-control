@@ -1,9 +1,12 @@
 {
   "name": "@local/effort-control",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Adds a set_reasoning_effort tool and an /effort command for the current session.",
+  "scripts": {
+    "test": "node --test"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
