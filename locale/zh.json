@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "推理强度控制",
+    "description": "提供 set_reasoning_effort 工具和 /effort 命令，在当前会话的 off、low、high、max 推理强度之间切换。"
+  }
+}

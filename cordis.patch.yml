@@ -1,0 +1,4 @@
+- insert:
+    - id: effort-control
+      name: '@local/effort-control'
+      config: {}
