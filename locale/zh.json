@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "推理强度控制",
-    "description": "提供 set_reasoning_effort 手动覆盖，以及 /effort 自动/手动推理强度路由；子智能体可随任务变化升档，不降低父级指定档位。"
+    "description": "提供 /effort 自动/手动推理强度路由，新会话默认自动；可用 set_reasoning_effort 手动覆盖，子智能体可随任务变化升档，不降低父级指定档位。"
   }
 }

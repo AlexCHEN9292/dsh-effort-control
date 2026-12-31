@@ -110,17 +110,25 @@ function harness({
   }
 }
 
-test('main session stays manual until /effort auto is enabled', async () => {
-  const h = harness()
+test('new main sessions default to automatic routing and can opt out manually', async () => {
+  const h = harness({
+    selection: { provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'high' },
+    classifier: () => decision({ level: 'low', category: 'routine', reason: '确认邮件状态' }),
+  })
   const result = await h.send('帮我确认一下邮件发送状态')
-  assert.equal(h.requests.length, 0)
+  assert.equal(h.requests.length, 1)
   assert.equal(h.selection.reasoningEffort, 'low')
-  assert.equal(result.result.messages.length, 1)
-  const enabled = await h.command.handler({ agent: h.agent, rawInput: 'auto', signal: signal() })
-  assert.equal(enabled.kind, 'success')
-  assert.match(enabled.text, /Automatic effort routing enabled/)
+  assert.equal(result.result.messages.length, result.base.messages.length + 1)
   const inspection = await h.command.handler({ agent: h.agent, rawInput: '', signal: signal() })
   assert.match(inspection.text, /Mode: auto/)
+
+  const disabled = await h.command.handler({ agent: h.agent, rawInput: 'manual', signal: signal() })
+  assert.equal(disabled.kind, 'success')
+  assert.match(disabled.text, /Automatic effort routing disabled/)
+  const before = h.requests.length
+  await h.send('确认一下另一封邮件的发送状态')
+  assert.equal(h.requests.length, before)
+  assert.equal(h.selection.reasoningEffort, 'low')
 })
 
 test('a new simple task switches effort before the request and adds one notice', async () => {
@@ -261,6 +269,6 @@ test('/effort command reports the current mode and active effort', async () => {
   const h = harness()
   const result = await h.command.handler({ agent: h.agent, rawInput: '', signal: signal() })
   assert.match(result.text, /Reasoning effort: low/)
-  assert.match(result.text, /Mode: manual/)
+  assert.match(result.text, /Mode: auto/)
   assert.match(result.text, /off\|low\|high\|max\|auto\|manual/)
 })

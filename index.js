@@ -27,10 +27,11 @@ function stateFor(agent) {
   if (!state) state = agentStates.get(agent)
   if (!state) {
     state = {
-      // Main sessions keep the old explicit behaviour until the user opts in.
-      // Child sessions get the same automatic router, with their initial tier
-      // still supplied explicitly by the parent at dispatch time.
-      mode: isSubagent(agent) ? 'auto' : 'manual',
+      // New sessions start with automatic routing enabled. A user can opt out
+      // for a session with /effort manual or by manually choosing a tier.
+      // Child sessions still keep the tier their parent supplied initially;
+      // their router only escalates above that floor.
+      mode: 'auto',
       floorLevel: null,
       task: null,
       lastDecision: null,

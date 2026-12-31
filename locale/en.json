@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Effort control",
-    "description": "Adds manual set_reasoning_effort overrides and automatic /effort routing that classifies new tasks and lets subagents escalate without downgrading their parent-selected tier."
+    "description": "Adds automatic /effort routing with auto as the default for new sessions, manual overrides, and subagent escalation that preserves the parent-selected tier."
   }
 }

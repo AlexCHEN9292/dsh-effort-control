@@ -10,11 +10,15 @@ Adds explicit and automatic reasoning-effort routing to DSH while preserving the
 
 ## Modes
 
-### Manual (default for main sessions)
+### Automatic (default)
+
+Every new main or child session starts in automatic mode; no `/effort auto` is needed after creating a session. The first substantive main-session message is classified before the model request starts. Use `/effort manual` (or set a tier explicitly) to opt out for that session.
+
+### Manual
 
 The session stays at its selected tier until the model uses the tool or the user runs `/effort <level>`. Tool overrides and automatic routing are mutually exclusive: a manual tool override pauses automatic routing.
 
-### Automatic
+### Automatic routing
 
 Run `/effort auto`. Before each substantive new user message the plugin classifies the task and, if needed, switches the current selection before that model request starts.
 
@@ -54,4 +58,4 @@ Install from GitHub with the DSH plugin manager:
 - Automatic routing changes only the current session's selection. Each subagent has its own selection; the parent must pass initial effort explicitly.
 - Supported levels are fixed at `off`, `low`, `high`, and `max` (the DeepSeek scale). Unsupported levels are rejected or mapped to the nearest supported level depending on whether they came from a manual or automatic request.
 - If the provider/model changes while a manual change is resolving, it revalidates against the latest selection instead of overwriting it.
-- Automatic routing is heuristic, not a guarantee of optimal cost. Keep it manual for deterministic batch jobs and switch it on only for sessions that benefit from reclassification.
+- Automatic routing is heuristic, not a guarantee of optimal cost. Use `/effort manual` for deterministic batch jobs or sessions that should not be reclassified.
