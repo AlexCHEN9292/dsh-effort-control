@@ -18,6 +18,7 @@ function harness({
   const resolved = []
   let tool
   let command
+  const hooks = new Map()
 
   const ctx = {
     effect(fn) {
@@ -35,6 +36,10 @@ function harness({
         return () => {}
       },
     },
+    on(event, handler) {
+      hooks.set(event, handler)
+      return () => hooks.delete(event)
+    },
     llm: {
       async resolveModelInfo(provider, model, signal) {
         resolved.push({ provider, model })
@@ -49,6 +54,7 @@ function harness({
   }
 
   const agent = {
+    session: { id: `test-${Math.random()}` },
     model: {
       current: () => current,
       select(next) {
@@ -66,6 +72,7 @@ function harness({
     agent,
     selected,
     resolved,
+    hooks,
     get selection() {
       return current
     },
@@ -93,7 +100,7 @@ test('command sets the same next-step effort as the tool', async () => {
   })
   assert.deepEqual(result, {
     kind: 'success',
-    text: 'Reasoning effort set to high for the next model step.',
+    text: 'Reasoning effort set to high for the next model step. Mode: manual.',
   })
   assert.equal(h.selection.reasoningEffort, 'high')
 })
@@ -123,7 +130,7 @@ test('tool and command reject an unknown level', async () => {
   })
   assert.deepEqual(result, {
     kind: 'error',
-    text: 'level must be one of: off, low, high, max',
+    text: 'effort must be one of: off, low, high, max, auto, manual',
   })
 })
 

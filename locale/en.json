@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Effort control",
-    "description": "Adds a set_reasoning_effort tool and an /effort command to switch the current session's reasoning effort between off, low, high, and max."
+    "description": "Adds manual set_reasoning_effort overrides and automatic /effort routing that classifies new tasks and lets subagents escalate without downgrading their parent-selected tier."
   }
 }

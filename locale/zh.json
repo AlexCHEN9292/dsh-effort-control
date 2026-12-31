@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "推理强度控制",
-    "description": "提供 set_reasoning_effort 工具和 /effort 命令，在当前会话的 off、low、high、max 推理强度之间切换。"
+    "description": "提供 set_reasoning_effort 手动覆盖，以及 /effort 自动/手动推理强度路由；子智能体可随任务变化升档，不降低父级指定档位。"
   }
 }
